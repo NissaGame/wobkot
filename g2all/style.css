@@ -20,8 +20,39 @@ body {
     background-repeat: no-repeat;
     background-attachment: fixed;
     transform: translateZ(0);
-    color: white;
+    color: #ffffff;
     font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+/* Vignette gelap + aksen neon glow di pinggir layar (kompatibel dengan browser lama/console) */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        radial-gradient(circle at center, rgba(0, 0, 0, 0.08) 42%, rgba(0, 0, 0, 0.72) 100%),
+        linear-gradient(90deg, rgba(0, 212, 255, 0.16), transparent 14%, transparent 86%, rgba(181, 43, 67, 0.18));
+    box-shadow:
+        inset 0 0 85px rgba(0, 212, 255, 0.32),
+        inset 0 0 180px rgba(181, 43, 67, 0.22);
+}
+
+/* Bingkai garis neon tipis elegan di tepi viewport */
+body::after {
+    content: "";
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    pointer-events: none;
+    z-index: 0;
+    border: 1px solid rgba(120, 220, 255, 0.28);
+    box-shadow:
+        0 0 14px rgba(0, 212, 255, 0.28),
+        inset 0 0 18px rgba(181, 43, 67, 0.18);
 }
 
 h1 {
@@ -29,20 +60,26 @@ h1 {
     z-index: 1;
     font-family: "Segoe UI", Arial, Helvetica, sans-serif;
     font-weight: normal;
-    letter-spacing: 0;
+    letter-spacing: 1px;
     font-size: 25px;
-    color: white;
+    color: #ffffff;
+    text-shadow: 0 0 12px rgba(0, 212, 255, 0.45);
 }
 
 a {
+    position: relative;
+    z-index: 1;
     text-decoration: none;
 }
 
 hr {
+    position: relative;
+    z-index: 1;
     width: 92%;
     margin-left: auto;
     margin-right: auto;
     border: 0;
     height: 1px;
-    background: linear-gradient(to right, transparent, #76202f, #b52b43, #76202f, transparent);
+    background: linear-gradient(to right, transparent, #76202f, #00d4ff, #b52b43, #76202f, transparent);
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.35);
 }
